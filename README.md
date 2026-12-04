@@ -11,10 +11,10 @@ Create a Markdown file in `_posts` named `YYYY-MM-DD-post-title.md`:
 layout: post
 title: "Post title"
 description: "A short description for search results and feeds."
-image: "/assets/your-post-preview.png" # optional; use a 1200×630 PNG
+image: "/assets/your-post-preview.png" # required for published posts (1200×630 recommended)
 ---
 
 Write your post here in Markdown.
 ```
 
-Commit it to `main`. GitHub Pages will rebuild the site. Posts appear newest first on the homepage and in the Atom feed.
+Open a pull request into `main`. GitHub Pages rebuilds the site after the merge. Posts appear newest first on the homepage and in the Atom feed.

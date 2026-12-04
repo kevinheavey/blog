@@ -1,0 +1,19 @@
+name: Blog checks
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  post-preview-images:
+    name: Post preview images
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: ruby scripts/check-post-previews.rb

@@ -3,10 +3,10 @@
   <head>
     {% assign preview_title = page.title | default: site.title %}
     {% assign preview_description = page.description | default: site.description | strip_html %}
-    {% assign preview_image = page.image | default: '/assets/preview.png' %}
+    {% assign preview_image = page.image | default: '/assets/site-preview.png' %}
     {% assign preview_image_width = page.image_width | default: 1200 %}
     {% assign preview_image_height = page.image_height | default: 630 %}
-    {% assign preview_image_alt = page.image_alt | default: 'Kevin Heavey — Writing' %}
+    {% assign preview_image_alt = page.image_alt | default: site.title %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f8f6">
