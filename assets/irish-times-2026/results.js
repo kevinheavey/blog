@@ -5,11 +5,16 @@ for(const r of rows){
  counts[r.v]++
  if(!groups.has(r.name))groups.set(r.name,{name:r.name,n:0,AI:0,Mixed:0,Human:0})
  const g=groups.get(r.name);g.n++;g[r.v]++;g.flags=g.AI+g.Mixed;g.rate=g.flags/g.n
+ if(r.v==='AI'||r.v==='Mixed')g.flaggedAI=Math.max(g.flaggedAI??0,r.ai)
 }
 $('show-method').onclick=()=>$('method').showModal()
 $('close-method').onclick=()=>$('method').close()
 $('legend').innerHTML=Object.entries(counts).map(([key,n])=>'<span><i class="'+key+'"></i>'+key+' '+fmt(n)+'</span>').join('')
-const ranked=[...groups.values()].sort((a,b)=>b.flags-a.flags||b.AI-a.AI||b.n-a.n||a.name.localeCompare(b.name))
+const ranked=[...groups.values()].sort((a,b)=>{
+ if(a.flags!==b.flags)return b.flags-a.flags
+ if(a.flags===1 && a.flaggedAI!==b.flaggedAI)return b.flaggedAI-a.flaggedAI
+ return b.AI-a.AI||b.n-a.n||a.name.localeCompare(b.name)
+})
 const cutoff=ranked.filter(g=>g.flags>0).length
 const pages=cutoff?[ranked.slice(0,cutoff)]:[]
 for(let i=cutoff;i<ranked.length;i+=25)pages.push(ranked.slice(i,i+25))
