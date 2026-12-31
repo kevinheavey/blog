@@ -65,7 +65,6 @@ $('matrix').onclick=e=>{
  panel.hidden=!panel.hidden
  row.setAttribute('aria-expanded',String(!panel.hidden))
 }
-$('scope').textContent='I ran Irish Times editorials and columns published from 1 January to the morning of 31 December 2026 through Pangram’s AI detector.'+(rows.length<total?' Some columns are still missing.':'')
 $('download').onclick=()=>{
  const csv=[['Date','Title','Group','Original byline','Type','Verdict','AI %','AI-assisted %','Human %','Article','Scanned via'],...rows.map(Object.values)].map(row=>row.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download='irish-times-2026.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)

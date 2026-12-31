@@ -23,7 +23,11 @@ image_alt: "120 Days of Slop - AI usage in the Irish Times"
 <button id="prev">Previous</button><span id="page" aria-live="polite"></span><button id="next">Next</button>
 </div>
 </section>
-<dialog id="method"><div class="flex"><h2>Methodology</h2><button id="close-method">Close</button></div><p id="scope"></p><p>I counted both AI and Mixed as flagged. A flag alone can’t tell me whether the writer used AI.</p><p><a href="https://www.pangram.com/research/model-card/pangram-4-2">Pangram 4.2</a> uses three labels.</p><ul><li>AI — at least 80% AI-generated</li><li>Human — at least 90% human-written</li><li>Mixed — all other cases</li></ul><p>Percentages refer to the share of text.</p></dialog>
+<dialog id="method"><div class="flex"><h2>Methodology</h2><button id="close-method">Close</button></div>
+<p>I ran all <i>Irish Times</i> opinion pieces from 2026 through Pangram’s AI detector. I also ran the last 100 opinion articles from 2021 as a pre-AI control.</p>
+<p>The percentages below refer to the portion of text that <a href="https://www.pangram.com/research/model-card/pangram-4-2">Pangram 4.2</a> identified as AI (rather than say, a confidence level).</p>
+<p>I made the visualisations with Codex. To paraphrase Sideshow Bob, I’m aware of the irony of using AI for this work, so don’t bother pointing it out.</p>
+</dialog>
 </div>
 <script src="/assets/irish-times-2026/data.js" defer></script>
 <script src="/assets/irish-times-2026/results.js" defer></script>
